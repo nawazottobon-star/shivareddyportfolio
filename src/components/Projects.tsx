@@ -356,9 +356,9 @@ export default function Projects() {
             >
               <motion.img
                 style={{ scale: photoScale }}
-                src="/images/ward30-oath.jpg"
+                src="/images/ward30-oath-stage.jpg"
                 alt="Vennam Sivarami Reddy taking oath as Ward 30 Corporator"
-                className="w-full h-full object-cover object-[60%_18%]"
+                className="w-full h-full object-cover object-[48%_18%]"
               />
               {/* Precision corner frame ticks */}
               <div className="pointer-events-none absolute top-4 left-4 w-4 h-4 border-t border-l border-white/40" />
