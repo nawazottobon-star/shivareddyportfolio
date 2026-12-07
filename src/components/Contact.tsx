@@ -54,10 +54,10 @@ export default function Contact() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
           {/* Left Column */}
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{ duration: 0.7 }}
           >
             <h2 className="text-4xl sm:text-5xl md:text-7xl font-bold mb-5 md:mb-6 text-white tracking-tight">
               Citizen <br />
@@ -103,10 +103,10 @@ export default function Contact() {
 
           {/* Right Column: Form */}
           <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.2 }}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{ duration: 0.7, delay: 0.1 }}
             className="bg-white/5 border border-white/10 rounded-3xl p-6 sm:p-8 md:p-10 backdrop-blur-sm"
           >
             <form onSubmit={handleSubmit} className="space-y-5 sm:space-y-6">
@@ -188,7 +188,7 @@ export default function Contact() {
           </motion.div>
         </div>
 
-        <footer className="mt-24 pt-8 border-t border-white/5 text-center text-gray-500 font-mono text-sm">
+        <footer className="mt-16 md:mt-24 pt-8 border-t border-white/5 text-center text-gray-500 font-mono text-sm">
           <p>
             &copy; {new Date().getFullYear()} Vennam Sivarami Reddy • Ward 30
             Corporator, Anantapur Municipal Corporation.

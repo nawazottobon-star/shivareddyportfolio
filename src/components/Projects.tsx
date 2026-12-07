@@ -115,7 +115,7 @@ const ELECTION_CANDIDATES = [
 
 function AnimatedVoteCount({ target }: { target: number }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
+  const inView = useInView(ref, { once: true, amount: "some" });
   const [display, setDisplay] = useState(0);
 
   useEffect(() => {
@@ -128,7 +128,11 @@ function AnimatedVoteCount({ target }: { target: number }) {
     return () => controls.stop();
   }, [inView, target]);
 
-  return <span ref={ref}>{display.toLocaleString("en-IN")}</span>;
+  return (
+    <span ref={ref} className="inline-block min-w-[2ch]">
+      {display.toLocaleString("en-IN")}
+    </span>
+  );
 }
 
 function DossierCard({ chapter }: { chapter: DossierChapter }) {
@@ -350,7 +354,7 @@ export default function Projects() {
               style={{ rotateX, rotateY }}
               initial={{ opacity: 0, clipPath: "inset(8% 0% 8% 0%)" }}
               whileInView={{ opacity: 1, clipPath: "inset(0% 0% 0% 0%)" }}
-              viewport={{ once: true }}
+              viewport={{ once: true, amount: "some" }}
               transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
               className="relative flex-1 aspect-[4/3] lg:aspect-auto min-h-[240px] sm:min-h-[340px] lg:min-h-[430px] rounded-xl overflow-hidden border border-white/15 bg-zinc-950 shadow-[0_30px_90px_rgba(0,0,0,0.9)]"
             >
@@ -377,7 +381,7 @@ export default function Projects() {
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: "some" }}
             transition={{ duration: 0.75, delay: 0.1 }}
             className="lg:col-span-5 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-white/10 pt-8 lg:pt-0 lg:pl-10"
           >

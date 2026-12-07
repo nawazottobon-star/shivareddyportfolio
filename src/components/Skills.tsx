@@ -45,7 +45,7 @@ export default function Skills() {
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, amount: "some" }}
           transition={{ duration: 0.8, ease: "easeOut" }}
           className="mb-10"
         >
@@ -67,7 +67,7 @@ export default function Skills() {
               key={idx}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              viewport={{ once: true, amount: "some" }}
               transition={{ duration: 0.5, delay: idx * 0.1 }}
               className="p-6 md:p-8 rounded-3xl bg-[#111] border border-white/10"
             >

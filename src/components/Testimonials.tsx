@@ -73,7 +73,7 @@ export default function Testimonials() {
         <motion.h2
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, amount: "some" }}
           transition={{ duration: 0.8, ease: "easeOut" }}
           className="text-4xl sm:text-5xl md:text-7xl font-bold text-white mb-6 tracking-tight"
         >
@@ -90,7 +90,7 @@ export default function Testimonials() {
         <motion.button
           initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, amount: "some" }}
           transition={{ delay: 0.2 }}
           onClick={() => setIsModalOpen(true)}
           className="px-6 py-3 rounded-full bg-white/5 border border-white/15 hover:bg-white/10 text-white transition-all text-sm font-medium"

@@ -144,7 +144,7 @@ function TimelineItem({
     <motion.div
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
+      viewport={{ once: true, amount: "some" }}
       transition={{ duration: 0.5, delay: Math.min(index * 0.05, 0.3) }}
       className={`relative flex items-center ${
         isEven ? "md:flex-row" : "md:flex-row-reverse"

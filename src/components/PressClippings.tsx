@@ -118,7 +118,7 @@ export default function PressClippings() {
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
+        viewport={{ once: true, amount: "some" }}
         transition={{ duration: 0.7 }}
         className="text-center mb-6"
       >

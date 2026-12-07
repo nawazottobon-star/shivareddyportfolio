@@ -60,10 +60,17 @@ export default function FieldReels() {
   const [unmutedId, setUnmutedId] = useState<string | null>(null);
   const [expandedReel, setExpandedReel] = useState<FieldReel | null>(null);
 
-  // Autoplay muted reels smoothly when section enters viewport; pause when offscreen
+  // Ensure DOM defaultMuted + muted are set and autoplay muted reels smoothly when section enters viewport
   useEffect(() => {
     const el = sectionRef.current;
     if (!el) return;
+
+    Object.values(videoRefs.current).forEach((video) => {
+      if (video) {
+        video.defaultMuted = true;
+        video.muted = true;
+      }
+    });
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -76,7 +83,7 @@ export default function FieldReels() {
           }
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.05 }
     );
 
     observer.observe(el);
@@ -139,15 +146,11 @@ export default function FieldReels() {
 
         {/* Mobile: horizontal snap-scroll reels; Desktop (lg+): 5-up showcase */}
         <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 -mx-4 px-4 lg:mx-0 lg:px-0 lg:pb-0 lg:grid lg:grid-cols-5 lg:gap-4 lg:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {FIELD_REELS.map((reel, idx) => {
+          {FIELD_REELS.map((reel) => {
             const isUnmuted = unmutedId === reel.id && !expandedReel;
             return (
-              <motion.div
+              <div
                 key={reel.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.45, delay: idx * 0.06 }}
                 onClick={() => setExpandedReel(reel)}
                 className="group relative w-[72vw] sm:w-[240px] lg:w-auto shrink-0 snap-center aspect-[9/16] rounded-2xl overflow-hidden border border-white/10 bg-zinc-950 cursor-pointer hover:border-white/25 transition-colors"
               >
@@ -202,7 +205,7 @@ export default function FieldReels() {
                     {reel.caption}
                   </p>
                 </div>
-              </motion.div>
+              </div>
             );
           })}
         </div>

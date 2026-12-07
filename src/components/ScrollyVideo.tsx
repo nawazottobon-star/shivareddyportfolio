@@ -44,6 +44,12 @@ export default function ScrollyVideo({ src, children }: ScrollyVideoProps) {
 
   // Unlock video decoding on iOS Safari / mobile browsers on first touch
   useEffect(() => {
+    const videoEl = videoRef.current;
+    if (videoEl) {
+      videoEl.defaultMuted = true;
+      videoEl.muted = true;
+    }
+
     const unlockMobileVideo = () => {
       const video = videoRef.current;
       if (!video || unlockedRef.current) return;

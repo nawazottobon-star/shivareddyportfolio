@@ -54,7 +54,7 @@ export default function Blog() {
         <motion.h2
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, amount: "some" }}
           transition={{ duration: 0.8, ease: "easeOut" }}
           className="text-4xl sm:text-5xl md:text-7xl font-bold text-white mb-8 md:mb-10 text-center tracking-tight"
         >
@@ -72,7 +72,7 @@ export default function Blog() {
               onClick={() => setActiveArticle(article)}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              viewport={{ once: true, amount: "some" }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
               whileHover={{ y: -6 }}
               className="group relative block h-full text-left cursor-pointer"

@@ -10,7 +10,7 @@ import Blog from "@/components/Blog";
 
 export default function Home() {
   return (
-    <main className="bg-[#0a0a0a] min-h-screen text-white">
+    <main className="bg-[#0a0a0a] min-h-screen text-white overflow-x-clip">
       <Hero />
       <Projects />
       <FieldReels />
